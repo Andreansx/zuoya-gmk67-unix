@@ -1,0 +1,897 @@
+=== GetProcAddress hid.dll string references ===
+  HidD_FreePreparsedData       @0x572422  refs: []
+  HidD_GetAttributes           @0x5723E4  refs: []
+  HidD_GetFeature              @0x561298  refs: ['0x44ACC4 in sub_44AC30']
+  HidD_GetIndexedString        @0x561280  refs: ['0x44ACDA in sub_44AC30']
+  HidD_GetManufacturerString   @0x56122C  refs: ['0x44AC7E in sub_44AC30']
+  HidD_GetPreparsedData        @0x5723FA  refs: []
+  HidD_GetProductString        @0x5612B8  refs: ['0x44AC98 in sub_44AC30']
+  HidD_GetSerialNumberString   @0x561248  refs: ['0x44AC64 in sub_44AC30']
+  HidD_SetFeature              @0x5612A8  refs: ['0x44ACAE in sub_44AC30']
+  HidP_GetCaps                 @0x572412  refs: []
+
+=== callers of device-layer functions (protocol layer) ===
+  app_find_device(sub_43B950) <- sub_43B7D0
+  hid_get_feature(sub_44B390) <- sub_449B80, sub_449EF0
+  hid_open_path(sub_44B1C0) <- sub_44A130
+  hid_enumerate(sub_44AD40) <- sub_44A130
+  read4(sub_43C0D0) <- sub_43B890
+
+=== protocol-layer functions to decompile: 8 ===
+  sub_4123D0 @ 0x4123D0
+  sub_427700 @ 0x427700
+  sub_43B7D0 @ 0x43B7D0
+  sub_43B890 @ 0x43B890
+  sub_443820 @ 0x443820
+  sub_449B80 @ 0x449B80
+  sub_449EF0 @ 0x449EF0
+  sub_44A130 @ 0x44A130
+
+
+==========================================================================================
+FUNCTION sub_4123D0 @ 0x4123D0
+==========================================================================================
+int __thiscall sub_4123D0(MUI::MDialog *this)
+{
+  void *v2; // ecx
+  int v3; // ecx
+  _DWORD *v4; // edx
+  int v5; // ecx
+  int v6; // ecx
+  int *v7; // esi
+  int v8; // eax
+  int v9; // ecx
+  int v10; // edi
+  _WORD *v11; // eax
+  _WORD *v12; // ecx
+  bool v13; // cf
+  unsigned __int16 v14; // dx
+  int v15; // eax
+  int v16; // eax
+  _DWORD *v17; // eax
+  _DWORD *v18; // edx
+  LPCWSTR v19; // esi
+  int v20; // ecx
+  int v21; // ecx
+  volatile signed __int32 *v22; // esi
+  int v23; // ecx
+  int v24; // eax
+  unsigned int v25; // ecx
+  int v26; // edx
+  int v27; // eax
+  const WCHAR *v28; // ecx
+  int v29; // eax
+  _OWORD *v30; // eax
+  HWND SafeHwnd; // eax
+  HWND *v32; // esi
+  unsigned __int16 v33; // cx
+  HWND v34; // eax
+  unsigned __int16 v35; // cx
+  int *v36; // esi
+  int v37; // edx
+  int v38; // eax
+  int v39; // edx
+  int v40; // eax
+  int v41; // ecx
+  int v42; // eax
+  wchar_t *v43; // edx
+  volatile signed __int32 *v44; // edi
+  _DWORD *v45; // edx
+  int v47; // [esp-Ch] [ebp-4Ch] BYREF
+  void **v48; // [esp-8h] [ebp-48h] BYREF
+  void *p_String; // [esp-4h] [ebp-44h] BYREF
+  int v50; // [esp+0h] [ebp-40h]
+  int v51; // [esp+4h] [ebp-3Ch]
+  void **v52; // [esp+Ch] [ebp-34h]
+  int v53; // [esp+10h] [ebp-30h]
+  int *v54; // [esp+14h] [ebp-2Ch]
+  int v55; // [esp+18h] [ebp-28h] BYREF
+  int v56; // [esp+1Ch] [ebp-24h] BYREF
+  _WORD *v57; // [esp+20h] [ebp-20h]
+  wchar_t *String; // [esp+24h] [ebp-1Ch] BYREF
+  int v59; // [esp+28h] [ebp-18h] BYREF
+  LPCWSTR lpFileName; // [esp+2Ch] [ebp-14h] BYREF
+  int v61; // [esp+3Ch] [ebp-4h]
+
+  v54 = (int *)this;
+  MUI::MDialog::OnInitDialog(this);
+  MUI::MDialog::EnableWndDrag(this, 0);
+  p_String = v2;
+  sub_40A6B0(L"KB.DIALOG");
+  sub_4352D0((int)&v59, 150, (int)p_String);
+  v61 = 0;
+  sub_407C70(&v59);
+  v61 = -1;
+  v4 = (_DWORD *)(v59 - 16);
+  if ( _InterlockedDecrement((volatile signed __int32 *)(v59 - 16 + 12)) <= 0 )
+    (*(void (__thiscall **)(_DWORD, _DWORD *))(*(_DWORD *)*v4 + 4))(*v4, v4);
+  v55 = (int)&p_String;
+  v56 = (int)&p_String;
+  p_String = (void *)(sub_407F80(*((_DWORD *)this + 476) - 16, v3) + 16);
+  v48 = (void **)v5;
+  v61 = 1;
+  v56 = (int)&v48;
+  sub_40A6B0(&unk_55C29C);
+  LOBYTE(v61) = 2;
+  sub_44CEC0((int)&v47, v6, (int)v48);
+  v7 = v54;
+  v61 = -1;
+  v55 = (int)(v54 + 477);
+  sub_401600(v47, (int)v48, (char)p_String);
+  v57 = nullptr;
+  sub_40A6B0(L"1.0.1");
+  v61 = 3;
+  v8 = ((int (*)(void))sub_408970)();
+  if ( v8 == 0 )
+    sub_408A50(-2147467259);
+  v59 = (*(int (__thiscall **)(int))(*(_DWORD *)v8 + 12))(v8) + 16;
+  LOBYTE(v61) = 4;
+  p_String = &v59;
+  v48 = (void **)v9;
+  sub_40A6B0(L"version");
+  sub_401BE0(v7[459], v48, p_String);
+  v10 = v59;
+  if ( v59 == 0 )
+    sub_408A50(-2147467259);
+  v11 = v57;
+  v12 = (_WORD *)v59;
+  while ( 1 )
+  {
+    v13 = *v11 < *v12;
+    if ( *v11 != *v12 )
+      break;
+    if ( *v11 == 0 )
+      goto LABEL_12;
+    v14 = v11[1];
+    v13 = v14 < v12[1];
+    if ( v14 != v12[1] )
+      break;
+    v11 += 2;
+    v12 += 2;
+    if ( v14 == 0 )
+    {
+LABEL_12:
+      v15 = 0;
+      goto LABEL_14;
+    }
+  }
+  v15 = v13 ? -1 : 1;
+LABEL_14:
+  if ( v15 != 0 )
+  {
+    if ( *((_BYTE *)v7 + 2016) != 0 )
+    {
+      sub_4580B0(v7 + 477);
+      *((_BYTE *)v7 + 2016) = 0;
+    }
+    v16 = sub_408970(v12);
+    if ( v16 == 0 )
+      sub_408A50(-2147467259);
+    lpFileName = (LPCWSTR)((*(int (__thiscall **)(int))(*(_DWORD *)v16 + 12))(v16) + 16);
+    LOBYTE(v61) = 5;
+    v17 = (_DWORD *)sub_44CEC0((int)&v56, v50, v51);
+    LOBYTE(v61) = 6;
+    p_String = (void *)v7[476];
+    sub_4084F0((int)&lpFileName, (wchar_t *)L"%sdb\\%s_data.db", *v17);
+    LOBYTE(v61) = 5;
+    v18 = (_DWORD *)(v56 - 16);
+    if ( _InterlockedDecrement((volatile signed __int32 *)(v56 - 16 + 12)) <= 0 )
+      (*(void (__thiscall **)(_DWORD, _DWORD *))(*(_DWORD *)*v18 + 4))(*v18, v18);
+    v19 = lpFileName;
+    DeleteFileW(lpFileName);
+    v56 = (int)&p_String;
+    v52 = &p_String;
+    p_String = (void *)(sub_407F80(v54[476] - 16, v20) + 16);
+    v48 = &p_String;
+    LOBYTE(v61) = 7;
+    v56 = (int)&v48;
+    sub_40A6B0(&unk_55C29C);
+    LOBYTE(v61) = 8;
+    sub_44CEC0((int)&v47, v21, (int)v48);
+    LOBYTE(v61) = 5;
+    sub_401600(v47, (int)v48, (char)p_String);
+    LOBYTE(v61) = 4;
+    v22 = (volatile signed __int32 *)(v19 - 8);
+    if ( _InterlockedDecrement(v22 + 3) <= 0 )
+      (*(void (__thiscall **)(volatile signed __int32, volatile signed __int32 *))(**(_DWORD **)v22 + 4))(*v22, v22);
+    v7 = v54;
+  }
+  sub_4315F0(v50, v51);
+  String = nullptr;
+  sub_40A6B0(&unk_55C29C);
+  LOBYTE(v61) = 9;
+  p_String = &String;
+  v48 = (void **)v23;
+  sub_40A6B0(L"tab_item");
+  sub_401BE0(1, v48, p_String);
+  v24 = wtoi(String);
+  MUI::MTabCtrl::SetSelectItem((MUI::MTabCtrl *)v7[67728], v24);
+  MUI::MDialog::SetMTimer((MUI::MDialog *)v7, 0xAu);
+  v25 = v7[458];
+  lpFileName = nullptr;
+  v26 = *((_DWORD *)dword_5840D0 + 2);
+  if ( (*((_DWORD *)dword_5840D0 + 3) - v26) >> 2 <= v25 )
+    std::_Xout_of_range("invalid vector<T> subscript");
+  v27 = *(_DWORD *)(v26 + 4 * v25);
+  if ( v27 != 0 )
+  {
+    v28 = (const WCHAR *)*(unsigned __int16 *)(v27 + 4);
+    v29 = *(unsigned __int16 *)(v27 + 6);
+    lpFileName = v28;
+  }
+  else
+  {
+    v29 = v53;
+  }
+  v56 = v29;
+  v30 = operator new(0x28u);
+  v53 = (int)v30;
+  *v30 = 0;
+  v30[1] = 0;
+  *((_QWORD *)v30 + 4) = 0;
+  *(_DWORD *)v30 = 0;
+  *((_DWORD *)v30 + 2) = 0;
+  *((_DWORD *)v30 + 6) = 0;
+  *((_DWORD *)v30 + 3) = 0;
+  *((_DWORD *)v30 + 1) = 0;
+  *((_DWORD *)v30 + 4) = -1;
+  *((_DWORD *)v30 + 7) = 0;
+  *((_DWORD *)v30 + 8) = 0;
+  *((_DWORD *)v30 + 9) = 0;
+  v7[506] = (int)v30;
+  SafeHwnd = MUI::MWindow::GetSafeHwnd((MUI::MWindow *)v7);
+  v32 = (HWND *)v7[506];
+  v33 = (unsigned __int16)lpFileName;
+  *v32 = SafeHwnd;
+  v34 = (HWND)v33;
+  v35 = v56;
+  v32[8] = v34;
+  v32[1] = (HWND)1092;
+  v32[9] = (HWND)v35;
+  sub_43B780(v32);
+  sub_43B7D0(v32);
+  v36 = v54;
+  p_String = &v55;
+  v55 = 1;
+  v56 = v54[456];
+  v37 = sub_413A70(v56, *(_DWORD *)(v56 + 4), &v55);
+  if ( v36[457] == 357913940 )
+    std::_Xlength_error("list<T> too long");
+  v38 = v56;
+  ++v36[457];
+  p_String = &v55;
+  v55 = 2;
+  *(_DWORD *)(v38 + 4) = v37;
+  **(_DWORD **)(v37 + 4) = v37;
+  v56 = v36[456];
+  v39 = sub_413A70(v56, *(_DWORD *)(v56 + 4), p_String);
+  if ( v36[457] == 357913940 )
+    std::_Xlength_error("list<T> too long");
+  v40 = v56;
+  ++v36[457];
+  p_String = &v55;
+  v55 = 3;
+  *(_DWORD *)(v40 + 4) = v39;
+  **(_DWORD **)(v39 + 4) = v39;
+  v56 = v36[456];
+  v41 = sub_413A70(v56, *(_DWORD *)(v56 + 4), p_String);
+  if ( v36[457] == 357913940 )
+    std::_Xlength_error("list<T> too long");
+  v42 = v56;
+  ++v36[457];
+  *(_DWORD *)(v42 + 4) = v41;
+  **(_DWORD **)(v41 + 4) = v41;
+  sub_454020(v36 + 171, v47, (int)v48, (int)p_String);
+  MUI::MWindow::SetTimer((MUI::MWindow *)v36, 0xC8u, 0x3E8u, nullptr);
+  LOBYTE(v61) = 4;
+  v43 = String - 8;
+  if ( _InterlockedDecrement((volatile signed __int32 *)String - 1) <= 0 )
+    (*(void (__thiscall **)(_DWORD, wchar_t *))(**(_DWORD **)v43 + 4))(*(_DWORD *)v43, v43);
+  LOBYTE(v61) = 3;
+  v44 = (volatile signed __int32 *)(v10 - 16);
+  if ( _InterlockedDecrement(v44 + 3) <= 0 )
+    (*(void (__thiscall **)(volatile signed __int32, volatile signed __int32 *))(**(_DWORD **)v44 + 4))(*v44, v44);
+  v61 = -1;
+  v45 = v57 - 8;
+  if ( _InterlockedDecrement((volatile signed __int32 *)v57 - 1) <= 0 )
+    (*(void (__thiscall **)(_DWORD, _DWORD *))(*(_DWORD *)*v45 + 4))(*v45, v45);
+  return 1;
+}
+
+
+
+==========================================================================================
+FUNCTION sub_427700 @ 0x427700
+==========================================================================================
+void __usercall sub_427700(int a1@<ecx>, int a2@<ebx>, int a3@<esi>)
+{
+  HANDLE v4; // eax
+  _DWORD *v5; // esi
+  void *v6; // ecx
+  int v7; // ebx
+  int v8; // esi
+  int v9; // ecx
+  int v10; // ecx
+  int v11; // eax
+  _DWORD **v12; // [esp-14h] [ebp-18h]
+  int v14; // [esp-8h] [ebp-Ch]
+  int v15; // [esp-4h] [ebp-8h]
+  int v16; // [esp-4h] [ebp-8h]
+
+  if ( *(_DWORD *)(a1 + 1148) != -1 )
+  {
+    v15 = a3;
+    timeBeginPeriod(1u);
+    if ( *(_DWORD *)(a1 + 271332) != 0 )
+    {
+      v4 = OpenProcess(0x1FFFFFu, false, *(_DWORD *)(a1 + 271332));
+      if ( v4 != nullptr )
+        WaitForSingleObject(v4, 0xFFFFFFFF);
+      v5 = dword_5840D0;
+      v6 = dword_5840D0;
+      *((_DWORD *)dword_5840D0 + 1) = 1;
+      sub_449910(v6);
+      sub_44A130(v15);
+      *v5 = 1;
+      v5[1] = 0;
+      sub_427A90(1);
+      ShowWindow(*(HWND *)(a1 + 271308), 5);
+      *(_DWORD *)(a1 + 271332) = 0;
+    }
+    if ( *(_DWORD *)(a1 + 1144) != 0 )
+    {
+      v7 = *(_DWORD *)(**(_DWORD **)(a1 + 1140) + 8);
+      v12 = **(_DWORD ****)(a1 + 1140);
+      *v12[1] = *v12;
+      (*v12)[1] = v12[1];
+      --*(_DWORD *)(a1 + 1144);
+      sub_4010C0(v12, 1, 12);
+      GetTickCount();
+      v8 = a1 - 684;
+      sub_427A90(0);
+      switch ( v7 )
+      {
+        case 1:
+          sub_412BA0(a2, v15);
+          if ( *(_BYTE *)(v8 + 1868) != 0 )
+          {
+            sub_41FA50(v14, v16);
+            sub_427A90(1);
+            timeEndPeriod(1u);
+            return;
+          }
+          break;
+        case 2:
+          sub_427970(a1 - 684);
+          sub_427A90(1);
+          timeEndPeriod(1u);
+          return;
+        case 3:
+          sub_412EF0(*(_DWORD *)(v8 + 1836));
+          sub_427A90(1);
+          timeEndPeriod(1u);
+          return;
+        case 4:
+          sub_4143F0(v9);
+          sub_414BE0(v10);
+          sub_427A90(1);
+          timeEndPeriod(1u);
+          return;
+        case 5:
+          sub_41DB20(*(_DWORD *)(v8 + 1836));
+          sub_427A90(1);
+          timeEndPeriod(1u);
+          return;
+        case 6:
+          sub_41DCD0(*(_DWORD *)(a1 + 1152));
+          sub_427A90(1);
+          timeEndPeriod(1u);
+          return;
+        case 7:
+          sub_426FB0(*(_DWORD *)(v8 + 1836));
+          break;
+        default:
+          break;
+      }
+      sub_427A90(1);
+      timeEndPeriod(1u);
+    }
+    else
+    {
+      v11 = *(_DWORD *)(a1 + 1172);
+      if ( v11 == 3 )
+      {
+        sub_41E1F0(v15);
+        timeEndPeriod(1u);
+      }
+      else if ( v11 == 4 )
+      {
+        MUI::CustomLightMode::UpdateLightEffect(*(MUI::CustomLightMode **)(a1 + 270600));
+        sub_4184F0(v15);
+        timeEndPeriod(1u);
+      }
+      else
+      {
+        if ( v11 == 5 )
+          sub_425D10(v15);
+        timeEndPeriod(1u);
+      }
+    }
+  }
+}
+
+
+
+==========================================================================================
+FUNCTION sub_43B7D0 @ 0x43B7D0
+==========================================================================================
+void __thiscall sub_43B7D0(_DWORD *lpParameter)
+{
+  bool v2; // zf
+  HANDLE *v3; // edi
+
+  v2 = *(lpParameter + 6) == 0;
+  *(lpParameter + 2) = 0;
+  if ( v2 )
+  {
+    v2 = *(lpParameter + 7) == 0;
+    v3 = (HANDLE *)(lpParameter + 7);
+    *(lpParameter + 6) = 1;
+    if ( !v2 )
+    {
+      PostThreadMessageW(*(lpParameter + 3), 0x12u, 0, 0);
+      while ( *(lpParameter + 5) != 0 )
+        Sleep(0x1F4u);
+      CloseHandle(*v3);
+      *v3 = nullptr;
+    }
+    sub_43B950(*(lpParameter + 8), *(lpParameter + 9), lpParameter + 7);
+    if ( *v3 != nullptr )
+    {
+      *(lpParameter + 2) = 1;
+      *(lpParameter + 4) = CreateThread(nullptr, 0, StartAddress, lpParameter, 0, lpParameter + 3);
+    }
+    *(lpParameter + 6) = 0;
+  }
+}
+
+
+
+==========================================================================================
+FUNCTION sub_43B890 @ 0x43B890
+==========================================================================================
+void __thiscall sub_43B890(int this)
+{
+  int v2; // ecx
+  void *v3; // eax
+  int v4; // [esp-18h] [ebp-54h]
+  int v5; // [esp-14h] [ebp-50h]
+  struct _OVERLAPPED Overlapped; // [esp+4h] [ebp-38h] BYREF
+  _BYTE Buffer[17]; // [esp+18h] [ebp-24h] BYREF
+  __int64 v8; // [esp+29h] [ebp-13h]
+  int v9; // [esp+31h] [ebp-Bh]
+  __int16 v10; // [esp+35h] [ebp-7h]
+  char v11; // [esp+37h] [ebp-5h]
+
+  *(_DWORD *)(this + 20) = 1;
+  GetTickCount();
+  while ( *(_DWORD *)(this + 8) != 0 )
+  {
+    v3 = *(void **)(this + 28);
+    if ( v3 != nullptr )
+    {
+      memset(Buffer, 0, sizeof(Buffer));
+      v9 = 0;
+      v10 = 0;
+      v11 = 0;
+      v8 = 0;
+      memset(&Overlapped, 0, sizeof(Overlapped));
+      if ( (int)sub_43C0D0(v3, (int)Buffer, Buffer, v4, v5, &Overlapped, v2) > 0 && Buffer[0] == 5 )
+        PostMessageW(*(HWND *)this, *(_DWORD *)(this + 4), 0, Buffer[2]);
+    }
+    Sleep(0xAu);
+  }
+  *(_DWORD *)(this + 20) = 0;
+}
+
+
+
+==========================================================================================
+FUNCTION sub_443820 @ 0x443820
+==========================================================================================
+int __thiscall sub_443820(_DWORD *this)
+{
+  _DWORD *v1; // esi
+  void *v2; // ecx
+  _DWORD *v3; // esi
+  signed int v4; // edi
+  int v5; // ebx
+  int v6; // ecx
+  int v7; // esi
+  int v8; // eax
+  int v9; // ecx
+  _DWORD *v10; // ecx
+  int result; // eax
+  int v12; // [esp-4h] [ebp-44h] BYREF
+  int v13; // [esp+0h] [ebp-40h]
+  int v14; // [esp+4h] [ebp-3Ch]
+  int *v15; // [esp+10h] [ebp-30h]
+  int v16; // [esp+14h] [ebp-2Ch]
+  int v17; // [esp+18h] [ebp-28h]
+  int v18; // [esp+1Ch] [ebp-24h]
+  _DWORD *v19; // [esp+20h] [ebp-20h]
+  __int64 v20; // [esp+24h] [ebp-1Ch]
+  int v21; // [esp+2Ch] [ebp-14h]
+  int v22; // [esp+3Ch] [ebp-4h]
+
+  v19 = this;
+  v1 = dword_5840D0;
+  v2 = dword_5840D0;
+  *((_DWORD *)dword_5840D0 + 1) = 1;
+  sub_449910(v2);
+  sub_44A130(v13);
+  *v1 = 1;
+  v1[1] = 0;
+  v20 = 0;
+  v17 = 0;
+  v21 = 0;
+  v22 = 0;
+  if ( (*((_DWORD *)dword_5840D0 + 3) - *((_DWORD *)dword_5840D0 + 2)) >> 2 != 0 )
+  {
+    sub_43F8C0((char *)dword_5840D0 + 8);
+    v17 = v21;
+  }
+  v3 = v19;
+  v4 = v19[171];
+  v16 = (v19[173] - v19[172]) / 56;
+  if ( v4 < v16 )
+  {
+    v5 = 56 * v4;
+    do
+    {
+      v6 = v3[173] - v3[172];
+      v18 = v3[172];
+      if ( v6 / 56 <= (unsigned int)v4 )
+      {
+        std::_Xout_of_range("invalid vector<T> subscript");
+        JUMPOUT(0x443A14);
+      }
+      v15 = &v12;
+      v12 = sub_407F80(*(_DWORD *)(v5 + v18 + 36) - 16, v6) + 16;
+      v7 = v18;
+      v8 = sub_449A30(*(_DWORD *)(v5 + v18 + 8), *(_DWORD *)(v5 + v18 + 12), v12);
+      v9 = *(_DWORD *)(v5 + v7 + 48);
+      *(_DWORD *)(v5 + v7 + 44) = v8;
+      if ( v9 != 0 && *(_DWORD *)(v5 + v7 + 4) == 1 )
+      {
+        *(_DWORD *)(v9 + 1832) = v8;
+        v10 = *(_DWORD **)(v9 + 2024);
+        if ( v10 != nullptr )
+          sub_43B7D0(v10);
+        if ( *(_DWORD *)(v5 + v7 + 44) != -1 )
+        {
+LABEL_14:
+          if ( *(_DWORD *)(v5 + v7 + 40) != 1 )
+            *(_DWORD *)(v5 + v7 + 40) = 1;
+          goto LABEL_16;
+        }
+        (*(void (__thiscall **)(_DWORD, _DWORD))(**(_DWORD **)(v5 + v7 + 48) + 12))(*(_DWORD *)(v5 + v7 + 48), 0);
+      }
+      if ( *(_DWORD *)(v5 + v7 + 44) != -1 )
+        goto LABEL_14;
+      *(_DWORD *)(v5 + v7 + 40) = 0;
+LABEL_16:
+      v3 = v19;
+      ++v4;
+      v5 += 56;
+    }
+    while ( v4 < v16 );
+  }
+  sub_443200(v13, v14);
+  result = sub_446570(44);
+  if ( (_DWORD)v20 != 0 )
+    return sub_4010C0(v20, (v17 - (int)v20) >> 2, 4);
+  return result;
+}
+
+
+
+==========================================================================================
+FUNCTION sub_449B80 @ 0x449B80
+==========================================================================================
+char __stdcall sub_449B80(_OWORD *a1, DWORD a2, int a3, DWORD dwMilliseconds, char a5)
+{
+  char result; // al
+  HANDLE *v6; // esi
+  int v7; // ecx
+  signed int v8; // ebx
+  signed int v9; // edi
+  _OWORD *v10; // esi
+  HANDLE v11; // [esp-18h] [ebp-70h]
+  HANDLE v12; // [esp-18h] [ebp-70h]
+  _DWORD *v13; // [esp+0h] [ebp-58h]
+  int v14; // [esp+4h] [ebp-54h]
+  HANDLE *v15; // [esp+8h] [ebp-50h]
+  char v16; // [esp+Fh] [ebp-49h]
+  _BYTE v17[68]; // [esp+10h] [ebp-48h] BYREF
+
+  v13 = dword_5840D0;
+  if ( *(_DWORD *)dword_5840D0 == 0 )
+    return 0;
+  *((_DWORD *)dword_5840D0 + 1) = 1;
+  v6 = (HANDLE *)sub_44A4D0(a3);
+  v15 = v6;
+  if ( v6 == nullptr )
+    return 0;
+  GetTickCount();
+  v16 = 0;
+  if ( a2 > 0x41 )
+  {
+    result = 1;
+    v8 = (a2 >> 6) - 1;
+    v16 = 1;
+    v9 = 0;
+    if ( v8 > 0 )
+    {
+      v10 = a1;
+      while ( 1 )
+      {
+        memset(v17, 0, 0x41u);
+        *(_OWORD *)&v17[1] = *v10;
+        *(_OWORD *)&v17[17] = v10[1];
+        v12 = *v15;
+        *(_OWORD *)&v17[33] = v10[2];
+        *(_OWORD *)&v17[49] = v10[3];
+        if ( (unsigned __int8)dword_585020(v12, v17, 65) != 0 )
+        {
+          v14 = 65;
+        }
+        else
+        {
+          sub_44ABB0(v15);
+          v14 = -1;
+        }
+        Sleep(dwMilliseconds);
+        if ( v14 < 0 )
+          break;
+        ++v9;
+        v10 += 4;
+        if ( v9 >= v8 )
+          goto LABEL_8;
+      }
+      result = 0;
+    }
+    goto LABEL_9;
+  }
+  Sleep(dwMilliseconds);
+  memset(v17, 0, 0x41u);
+  v11 = *v6;
+  *(_OWORD *)&v17[1] = *a1;
+  *(_OWORD *)&v17[17] = a1[1];
+  *(_OWORD *)&v17[33] = a1[2];
+  *(_OWORD *)&v17[49] = a1[3];
+  if ( (unsigned __int8)dword_585020(v11, v17, 65) != 0 )
+  {
+    if ( a5 != 0 )
+    {
+      Sleep(dwMilliseconds);
+      *(_OWORD *)&v17[1] = *a1;
+      *(_OWORD *)&v17[17] = a1[1];
+      *(_OWORD *)&v17[33] = a1[2];
+      *(_OWORD *)&v17[49] = a1[3];
+      sub_44B390(v6, v17, a2);
+      if ( v17[4] == 0xFF )
+      {
+        *(_OWORD *)&v17[1] = *a1;
+        *(_OWORD *)&v17[17] = a1[1];
+        *(_OWORD *)&v17[33] = a1[2];
+        *(_OWORD *)&v17[49] = a1[3];
+        if ( sub_44B360(v7) > 0 )
+        {
+          Sleep(dwMilliseconds);
+          *(_OWORD *)&v17[1] = *a1;
+          *(_OWORD *)&v17[17] = a1[1];
+          *(_OWORD *)&v17[33] = a1[2];
+          *(_OWORD *)&v17[49] = a1[3];
+          sub_44B390(v6, v17, a2);
+        }
+      }
+      if ( v17[4] == 1 )
+      {
+        result = 1;
+        goto LABEL_9;
+      }
+    }
+  }
+  else
+  {
+    sub_44ABB0(v6);
+  }
+LABEL_8:
+  result = v16;
+LABEL_9:
+  v13[1] = 0;
+  return result;
+}
+
+
+
+==========================================================================================
+FUNCTION sub_449EF0 @ 0x449EF0
+==========================================================================================
+char __stdcall sub_449EF0(_OWORD *a1, unsigned int a2, int a3)
+{
+  _OWORD *v3; // esi
+  HANDLE *v4; // ebx
+  int v6; // edi
+  unsigned int i; // ebx
+  unsigned int TickCount64; // edi
+  DWORD v9; // [esp+8h] [ebp-9Ch]
+  _DWORD *v10; // [esp+Ch] [ebp-98h]
+  HANDLE *v11; // [esp+10h] [ebp-94h]
+  char v12; // [esp+17h] [ebp-8Dh]
+  _BYTE v13[68]; // [esp+18h] [ebp-8Ch] BYREF
+  _BYTE v14[68]; // [esp+5Ch] [ebp-48h] BYREF
+
+  v3 = a1;
+  v10 = dword_5840D0;
+  if ( *(_DWORD *)dword_5840D0 == 0 || *((_DWORD *)dword_5840D0 + 1) != 0 )
+    return 0;
+  *((_DWORD *)dword_5840D0 + 1) = 1;
+  v4 = (HANDLE *)sub_44A4D0(a3);
+  v11 = v4;
+  if ( v4 == nullptr )
+    return 0;
+  timeBeginPeriod(1u);
+  v12 = 0;
+  Sleep(3u);
+  memset(v14, 0, 0x41u);
+  *(_OWORD *)&v14[1] = *a1;
+  *(_OWORD *)&v14[17] = a1[1];
+  *(_OWORD *)&v14[33] = a1[2];
+  *(_OWORD *)&v14[49] = a1[3];
+  if ( (unsigned __int8)dword_585020(*v4, v14, 65) != 0 )
+  {
+    v6 = 65;
+  }
+  else
+  {
+    sub_44ABB0(v4);
+    v6 = -1;
+  }
+  for ( i = 0; i < a2; v3 += 4 )
+  {
+    Sleep(3u);
+    v12 = 0;
+    if ( v6 <= 0 )
+      break;
+    memset(v13, 0, 0x41u);
+    TickCount64 = GetTickCount64();
+    v9 = sub_44B390(v11, v13, 0x41u);
+    if ( GetTickCount64() - TickCount64 > 0x168 )
+      break;
+    v6 = v9;
+    *v3 = *(_OWORD *)&v13[1];
+    v3[1] = *(_OWORD *)&v13[17];
+    v3[2] = *(_OWORD *)&v13[33];
+    v3[3] = *(_OWORD *)&v13[49];
+    if ( v9 != 64 )
+      break;
+    ++i;
+    v12 = 1;
+  }
+  v10[1] = 0;
+  timeEndPeriod(1u);
+  return v12;
+}
+
+
+
+==========================================================================================
+FUNCTION sub_44A130 @ 0x44A130
+==========================================================================================
+int __thiscall sub_44A130(_DWORD *this)
+{
+  int v1; // ecx
+  void **v2; // edi
+  const CHAR *v3; // ebx
+  int v4; // eax
+  int v5; // esi
+  HMODULE v6; // eax
+  char *v7; // eax
+  char *v8; // ebx
+  volatile signed __int32 *v9; // esi
+  volatile signed __int32 *v10; // esi
+  void *v11; // eax
+  int v12; // eax
+  volatile signed __int32 *v13; // esi
+  int v15; // [esp-4h] [ebp-838h]
+  void **Block; // [esp+14h] [ebp-820h]
+  int v18; // [esp+1Ch] [ebp-818h] BYREF
+  int v19; // [esp+20h] [ebp-814h]
+  unsigned __int16 v20[512]; // [esp+24h] [ebp-810h] BYREF
+  unsigned __int16 Src[512]; // [esp+424h] [ebp-410h] BYREF
+  int v22; // [esp+830h] [ebp-4h]
+
+  v2 = (void **)sub_44AD40();
+  Block = v2;
+  if ( v2 == nullptr )
+    return sub_44B180(Block);
+  while ( 1 )
+  {
+    v15 = v1;
+    sub_40A6B0(v2[5]);
+    if ( sub_44A530(*((unsigned __int16 *)v2 + 2), *((unsigned __int16 *)v2 + 3), v15) != 0 )
+      break;
+LABEL_16:
+    v2 = (void **)v2[8];
+LABEL_17:
+    if ( v2 == nullptr )
+      return sub_44B180(Block);
+  }
+  v3 = (const CHAR *)*v2;
+  v4 = sub_408970(v1);
+  if ( v4 == 0 )
+    sub_408A50(-2147467259);
+  v5 = (*(int (__thiscall **)(int))(*(_DWORD *)v4 + 12))(v4) + 16;
+  v19 = v5;
+  v22 = 0;
+  if ( v3 == nullptr || ((unsigned int)v3 & 0xFFFF0000) != 0 )
+  {
+    sub_40BA00(v3);
+  }
+  else
+  {
+    v6 = (HMODULE)sub_40A810((unsigned __int16)v3);
+    if ( v6 == nullptr )
+      goto LABEL_10;
+    sub_40A770(v6, (unsigned __int16)v3);
+  }
+  v5 = v19;
+LABEL_10:
+  v22 = 1;
+  v7 = sub_44B1C0((LPCSTR)*v2);
+  v8 = v7;
+  if ( v7 == nullptr )
+  {
+    v2 = (void **)v2[8];
+    v9 = (volatile signed __int32 *)(v5 - 16);
+    v22 = -1;
+    if ( _InterlockedDecrement(v9 + 3) <= 0 )
+      (*(void (__thiscall **)(volatile signed __int32, volatile signed __int32 *))(**(_DWORD **)v9 + 4))(*v9, v9);
+    goto LABEL_17;
+  }
+  if ( *((_WORD *)v7 + 8) < 0x41u )
+  {
+    v22 = -1;
+    v10 = (volatile signed __int32 *)(v5 - 16);
+    if ( _InterlockedDecrement(v10 + 3) <= 0 )
+      (*(void (__thiscall **)(volatile signed __int32, volatile signed __int32 *))(**(_DWORD **)v10 + 4))(*v10, v10);
+    goto LABEL_16;
+  }
+  memset(Src, 0, sizeof(Src));
+  if ( (unsigned __int8)dword_585030(*(_DWORD *)v8, Src, 1024) == 0 )
+    sub_44ABB0(v8);
+  memset(v20, 0, sizeof(v20));
+  if ( (unsigned __int8)dword_585038(*(_DWORD *)v8, v20, 1024) == 0 )
+    sub_44ABB0(v8);
+  v11 = operator new(0x224u);
+  v12 = sub_44A430(v11);
+  v18 = v12;
+  *(_DWORD *)v12 = (*(this + 3) - *(this + 2)) >> 2;
+  *(_WORD *)(v12 + 4) = *((_WORD *)v2 + 2);
+  *(_WORD *)(v12 + 6) = *((_WORD *)v2 + 3);
+  *(_DWORD *)(v12 + 536) = v8;
+  *(_BYTE *)(v12 + 528) = 0;
+  *(_BYTE *)(v12 + 540) = 0;
+  sub_408040(Src, wcslen(Src));
+  sub_408040(v20, wcslen(v20));
+  sub_408040(&unk_55C29C, 0);
+  *(_DWORD *)(v18 + 544) = *((unsigned __int16 *)v2 + 6);
+  sub_44A820(&v18);
+  v22 = -1;
+  v13 = (volatile signed __int32 *)(v5 - 16);
+  if ( _InterlockedDecrement(v13 + 3) <= 0 )
+    (*(void (__thiscall **)(volatile signed __int32, volatile signed __int32 *))(**(_DWORD **)v13 + 4))(*v13, v13);
+  return sub_44B180(Block);
+}

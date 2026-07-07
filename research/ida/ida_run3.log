@@ -1,0 +1,56 @@
+Database /Users/andreansx/Documents/zuoya-gmk67-unix/research/ida/DeviceDriver.exe.i64 already exists.
+Do you want to overwrite it? -> ~L~oad existing
+
+  bytes   pages size description
+--------- ----- ---- --------------------------------------------
+  8527872  1041 8192 allocating memory for b-tree...
+  6201344   757 8192 allocating memory for virtual array...
+   262144    32 8192 allocating memory for name pointers...
+-----------------------------------------------------------------
+ 14991360            total memory allocated
+
+Loading processor module /Applications/IDA Professional 9.4.app/Contents/MacOS/procs/pc.dylib for metapc...OK
+Loading type libraries...
+Autoanalysis subsystem has been initialized.
+Database for file 'DeviceDriver.exe' has been loaded.
+Hex-Rays Decompiler plugin has been loaded (v9.4.0.260610)
+  License: 14-0000-FFFF-88  (1 user)
+  The hotkeys are F5: decompile, Ctrl-F5: decompile all.
+
+  Please check the Edit/Plugins menu for more information.
+Hex-rays version 9.4.0.260610 has been detected, gooMBA plugin ready to use
+[MCP] Plugin loaded, use Edit -> Plugins -> MCP (Ctrl+Option+M) to start the server
+Using type parser: legacy
+dump_protocol3.py:41: DeprecationWarning: get_func() is deprecated, use get_func_start or get_func_entry_info()
+  func = ida_funcs.get_func(0x44AC30)
+[autohidden] The decompiler assumes that the segment '.idata' is read-only because of its NAME.
+All data references to the segment will be replaced by constant values.
+This may lead to drastic changes in the decompiler output.
+If the segment is not read-only, please change the segment NAME.
+
+In general, the decompiler checks the segment permissions, class, and name
+to determine if it is read-only.
+ -> OK
+[autohidden] The decompiler assumes that the segment '.rdata' is read-only because of its NAME.
+All data references to the segment will be replaced by constant values.
+This may lead to drastic changes in the decompiler output.
+If the segment is not read-only, please change the segment NAME.
+
+In general, the decompiler checks the segment permissions, class, and name
+to determine if it is read-only.
+ -> OK
+43B7D0: restored microcode from idb
+43B7D0: restored pseudocode from idb
+43B890: restored microcode from idb
+43B890: restored pseudocode from idb
+443820: restored microcode from idb
+443820: restored pseudocode from idb
+449B80: restored microcode from idb
+449B80: restored pseudocode from idb
+449EF0: restored microcode from idb
+449EF0: restored pseudocode from idb
+44A130: restored microcode from idb
+44A130: restored pseudocode from idb
+[dump_protocol3] wrote /Users/andreansx/Documents/zuoya-gmk67-unix/research/ida/protocol3.txt
+Flushing buffers, please wait...ok
+Unloading IDP module /Applications/IDA Professional 9.4.app/Contents/MacOS/procs/pc.dylib...

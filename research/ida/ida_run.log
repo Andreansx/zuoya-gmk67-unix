@@ -1,0 +1,86 @@
+Possible file format: MS-DOS executable (EXE) (/Applications/IDA Professional 9.4.app/Contents/MacOS/loaders/dos.dylib)
+Possible file format: Portable executable for 80386 (PE) (/Applications/IDA Professional 9.4.app/Contents/MacOS/loaders/pe.dylib)
+
+  bytes   pages size description
+--------- ----- ---- --------------------------------------------
+  6987776   853 8192 allocating memory for b-tree...
+  6987776   853 8192 allocating memory for virtual array...
+   262144    32 8192 allocating memory for name pointers...
+-----------------------------------------------------------------
+ 14237696            total memory allocated
+
+Loading file '/Users/andreansx/Documents/zuoya-gmk67-unix/research/ida/DeviceDriver.exe' into database...
+Detected file format: Portable executable for 80386 (PE)
+Loading processor module /Applications/IDA Professional 9.4.app/Contents/MacOS/procs/pc.dylib for metapc...OK
+Autoanalysis subsystem has been initialized.
+Assuming __cdecl calling convention by default
+  0. Creating a new segment  (00401000-00548000) ... ... OK
+  1. Creating a new segment  (00548000-00574000) ... ... OK
+  2. Creating a new segment  (00574000-00586000) ... ... OK
+  3. Creating a new segment  (00586000-00587000) ... ... OK
+  4. Creating a new segment  (00587000-00588000) ... ... OK
+Reading exports directory...
+Reading imports directory...
+Applying fixups...
+  5. Creating a new segment  (005489A0-00574000) ... ... OK
+PDB: using PDBIDA provider
+PDB: downloading http://msdl.microsoft.com/download/symbols/DeviceDriver.pdb/35E9EE25C2014139B9C2CEE2D99BAD141/DeviceDriver.pdb => /var/folders/wb/7qhpwpgd4q35sb0785y8st280000gn/T/ida/DeviceDriver.pdb/35E9EE25C2014139B9C2CEE2D99BAD141/DeviceDriver.pdb
+PDB: HTTP error: Server replied with status code 404
+Could not find PDB file 'DeviceDriver.pdb'.
+Please check _NT_SYMBOL_PATH
+/Users/andreansx/Documents/zuoya-gmk67-unix/research/ida/DeviceDriver.exe: failed to load pdb info.
+
+Do you want to browse for the pdb file on disk? -> ~Y~es
+Plan  FLIRT signature: Microsoft VisualC 14/net runtime
+Plan  FLIRT signature: Microsoft VisualC universal runtime
+main() function at 40B0B0, named "_WinMain@16"
+Type library 'mssdk_win7' loaded. Applying types...
+Types applied to 309 names.
+Plan  FLIRT signature: SEH for vc7-14
+Marking typical code sequences...
+Flushing buffers, please wait...ok
+File '/Users/andreansx/Documents/zuoya-gmk67-unix/research/ida/DeviceDriver.exe' has been successfully loaded into the database.
+Flushing buffers, please wait...ok
+Hex-Rays Decompiler plugin has been loaded (v9.4.0.260610)
+  License: 14-0000-FFFF-88  (1 user)
+  The hotkeys are F5: decompile, Ctrl-F5: decompile all.
+
+  Please check the Edit/Plugins menu for more information.
+Hex-rays version 9.4.0.260610 has been detected, gooMBA plugin ready to use
+[MCP] Plugin loaded, use Edit -> Plugins -> MCP (Ctrl+Option+M) to start the server
+Using type parser: legacy
+IDA is analysing the input file...
+You may start to explore the input file right now.
+[dump_hid] waiting for auto-analysis...
+Using FLIRT signature: Microsoft VisualC 14/net runtime
+Using FLIRT signature: Microsoft VisualC universal runtime
+Using FLIRT signature: SEH for vc7-14
+Propagating type information...
+Function argument information has been propagated
+lumina: bad signature
+The initial autoanalysis has been finished.
+[dump_hid] auto-analysis complete
+[dump_hid] hexrays available: True
+dump_hid.py:69: DeprecationWarning: get_func() is deprecated, use get_func_start or get_func_entry_info()
+  f = ida_funcs.get_func(frm)
+[dump_hid] targets with hits: {'HidD_GetAttributes': 2, 'HidD_GetPreparsedData': 2, 'HidP_GetCaps': 2, 'WriteFile': 2, 'ReadFile': 6, 'DeviceIoControl': 2, 'CreateFileW': 6, 'CreateFileA': 5, 'SetupDiEnumDeviceInterfaces': 8, 'SetupDiGetClassDevsW': 2, 'SetupDiGetDeviceInterfaceDetailW': 4}
+[dump_hid] unique caller functions: 14
+[autohidden] The decompiler assumes that the segment '.idata' is read-only because of its NAME.
+All data references to the segment will be replaced by constant values.
+This may lead to drastic changes in the decompiler output.
+If the segment is not read-only, please change the segment NAME.
+
+In general, the decompiler checks the segment permissions, class, and name
+to determine if it is read-only.
+ -> OK
+[autohidden] The decompiler assumes that the segment '.rdata' is read-only because of its NAME.
+All data references to the segment will be replaced by constant values.
+This may lead to drastic changes in the decompiler output.
+If the segment is not read-only, please change the segment NAME.
+
+In general, the decompiler checks the segment permissions, class, and name
+to determine if it is read-only.
+ -> OK
+[dump_hid] wrote /Users/andreansx/Documents/zuoya-gmk67-unix/research/ida/hid_functions.txt
+Flushing buffers, please wait...ok
+Unloading IDP module /Applications/IDA Professional 9.4.app/Contents/MacOS/procs/pc.dylib...
